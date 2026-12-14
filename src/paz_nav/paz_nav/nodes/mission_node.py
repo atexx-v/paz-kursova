@@ -1,3 +1,5 @@
+import os
+import sys
 import time
 from typing import Optional
 
@@ -114,8 +116,10 @@ class MissionNode(Node):
     def loop(self) -> None:
         now = time.monotonic()
         if self.exit_at is not None and now >= self.exit_at:
-            rclpy.shutdown()
-            return
+            self.get_logger().info("Місію завершено, вихід")
+            sys.stdout.flush()
+            sys.stderr.flush()
+            os._exit(0)
         if self.logic.finished:
             self.finish_landing()
             return
@@ -250,6 +254,8 @@ class MissionNode(Node):
         if now - self.state_entered > self.config.replan_timeout:
             self.abort("маршрут не перебудовано вчасно")
             return
+        if now - self.state_entered < self.config.replan_settle:
+            return
         if now - self.last_replan_request > 3.0:
             self.last_replan_request = now
             self.replan_publisher.publish(Empty())
@@ -320,6 +326,6 @@ def main(args=None):
     except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass
     finally:
-        node.destroy_node()
-        if rclpy.ok():
-            rclpy.shutdown()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)

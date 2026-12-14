@@ -27,11 +27,12 @@ def test_run_metrics_accumulate_and_summarize():
     metrics.update_min_lidar(1.2)
     metrics.waypoint_errors_m.extend([0.1, 0.2])
     summary = metrics.summary()
-    assert summary["planned_length_m"] == pytest.approx(7.5)
+    assert summary["planned_length_m"] == pytest.approx(5.0)
+    assert summary["replans"] == 1
     assert summary["planning_time_ms"] == pytest.approx(20.0)
     assert summary["expanded_cells"] == 140
     assert summary["orthogonal_moves"] == 3 and summary["diagonal_moves"] == 4
-    assert summary["turns"] == 3
+    assert summary["turns"] == 2
     assert summary["min_lidar_m"] == pytest.approx(0.7)
     assert summary["max_waypoint_error_m"] == pytest.approx(0.2)
     assert summary["mean_waypoint_error_m"] == pytest.approx(0.15)

@@ -35,6 +35,7 @@ class MissionConfig:
     segment_timeout: float = 90.0
     mission_timeout: float = 600.0
     replan_timeout: float = 15.0
+    replan_settle: float = 1.5
     max_replans: int = 10
 
     def planner_config(self) -> PlannerConfig:

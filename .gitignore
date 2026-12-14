@@ -10,4 +10,3 @@ __pycache__/
 *.pyc
 docs/output/
 docs/assets/template.docx
-README.md

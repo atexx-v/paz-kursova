@@ -33,7 +33,7 @@ def load_context(root):
     ctx.setdefault("scenario_rows", [])
     ctx.setdefault("analysis", [])
     ctx.setdefault("conclusions", [])
-    ctx.setdefault("figures", {})
+    ctx.setdefault("blocks", [])
     return ctx
 
 
@@ -91,7 +91,7 @@ def chapter3(b, ctx, figures_dir):
     ], [7.2, 9.3], size=11)
 
     b.heading2("3.3", "Експериментальне середовище та сценарії перевірки")
-    b.text("Експерименти виконано на MacBook Air (Apple Silicon) у віртуальній машині QEMU з Ubuntu 22.04 aarch64 "
+    b.text("Експерименти виконано на комп’ютері Mac з процесором Apple Silicon у віртуальній машині QEMU з Ubuntu 22.04 aarch64 "
            "(6 процесорних ядер, 8 ГБ пам’яті). Склад програмного забезпечення наведено в таблиці %s."
            % b.table_label())
     b.table("Експериментальне середовище", ctx["env_rows"], [6.0, 10.5], size=11)
@@ -110,7 +110,7 @@ def chapter3(b, ctx, figures_dir):
            "LiDAR, похибки досягнення точок і успішність.")
 
     b.heading2("3.4", "Результати експериментів")
-    if not ctx["experiments"]:
+    if not ctx["blocks"]:
         b.text(MISSING)
     else:
         results_section(b, ctx, figures_dir)
@@ -123,14 +123,14 @@ def chapter3(b, ctx, figures_dir):
 
 
 def results_section(b, ctx, figures_dir):
-    for paragraph in ctx.get("results_intro", []):
-        b.text(paragraph)
-    for table in ctx["result_tables"]:
-        b.table(table["caption"], table["rows"], table["widths"], size=table.get("size", 10.5))
-    for item in ctx["result_figures"]:
-        b.figure(os.path.join(figures_dir, item["file"]), item["caption"], item.get("width", 14.0))
-    for paragraph in ctx.get("results_after", []):
-        b.text(paragraph)
+    for block in ctx["blocks"]:
+        kind = block["type"]
+        if kind == "text":
+            b.text(block["text"].replace("{next_table}", b.table_label()).replace("{next_fig}", b.figure_label()))
+        elif kind == "table":
+            b.table(block["caption"], block["rows"], block["widths"], size=block.get("size", 10.5))
+        elif kind == "figure":
+            b.figure(os.path.join(figures_dir, block["file"]), block["caption"], block.get("width", 14.0))
 
 
 def conclusions(b, ctx):
