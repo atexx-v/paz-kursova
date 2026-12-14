@@ -1,0 +1,19 @@
+Теми:
+  є /odometry
+  є /scan
+  є /tf
+  є /ap/v1/status
+  є /ap/v1/cmd_vel
+Сервіси:
+  є /ap/v1/prearm_check
+  є /ap/v1/mode_switch
+  є /ap/v1/arm_motors
+  є /ap/v1/experimental/takeoff
+Частота /scan:
+average rate: 14.999
+Частота /odometry:
+average rate: 50.001
+Готовність до arm:
+success=True
+Положення дрона:
+x: 3.046175461417001e-10 y: -2.4801674763334574e-19 z: 0.1949991404408521 --- 
