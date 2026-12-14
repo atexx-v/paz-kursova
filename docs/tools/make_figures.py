@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +22,10 @@ WALLS = [
     (4.5, -1.0, 11.0, 0.2), (-1.0, 3.0, 0.2, 8.0), (-4.0, 8.5, 0.2, 3.0), (0.0, 4.0, 2.0, 0.2),
     (6.0, 7.0, 8.0, 0.2), (5.0, 4.5, 0.2, 5.0),
 ]
+
+
+PINKS = LinearSegmentedColormap.from_list("pinks", ["#f9c6dc", "#ec407a", "#880e4f"])
+BAR_PINKS = ["#f8a5c8", "#ec5f9c", "#ad1457"]
 
 
 def load_run(name):
@@ -65,20 +70,20 @@ def route_figure(name, title_file):
         draw_map(ax, run["map"])
     xs = [p[1] for p in run["trajectory"]]
     ys = [p[2] for p in run["trajectory"]]
-    ax.plot(xs, ys, color="#c0392b", linewidth=1.4, label="траєкторія дрона")
+    ax.plot(xs, ys, color="#c2185b", linewidth=1.4, label="траєкторія дрона")
     metrics = run["metrics"]
     start = metrics.get("start")
     if start:
-        ax.plot(start[0], start[1], "s", color="#1b6ca8", markersize=8, label="старт")
+        ax.plot(start[0], start[1], "s", color="#4a0e2e", markersize=8, label="старт")
     for index, target in enumerate(metrics.get("targets", []), start=1):
-        ax.plot(target[0], target[1], "o", color="#27ae60", markersize=7)
+        ax.plot(target[0], target[1], "o", color="#ff4f9a", markersize=7)
         ax.annotate(str(index), (target[0], target[1]), textcoords="offset points", xytext=(6, 6), fontsize=10,
-                    color="#1e7a45", fontweight="bold")
-    ax.plot([], [], "o", color="#27ae60", label="контрольні точки")
+                    color="#880e4f", fontweight="bold")
+    ax.plot([], [], "o", color="#ff4f9a", label="контрольні точки")
     for obstacle in metrics.get("obstacles", []):
-        ax.add_patch(Rectangle((obstacle[0] - 0.2, obstacle[1] - 0.2), 0.4, 0.4, color="#e67e22", zorder=5))
+        ax.add_patch(Rectangle((obstacle[0] - 0.2, obstacle[1] - 0.2), 0.4, 0.4, color="#f06292", zorder=5))
     if metrics.get("obstacles"):
-        ax.plot([], [], "s", color="#e67e22", label="додана перешкода")
+        ax.plot([], [], "s", color="#f06292", label="додана перешкода")
     ax.set_xlim(-10.5, 10.5)
     ax.set_ylim(-10.5, 10.5)
     ax.set_aspect("equal")
@@ -99,7 +104,7 @@ def final_paths_figure(name, title_file):
     for wall in WALLS:
         ax.add_patch(Rectangle((wall[0] - wall[2] / 2, wall[1] - wall[3] / 2), wall[2], wall[3],
                                fill=False, edgecolor="#555555", linewidth=0.6, linestyle="--"))
-    colors = plt.cm.viridis(np.linspace(0.1, 0.9, max(len(run["paths"]), 1)))
+    colors = PINKS(np.linspace(0.15, 1.0, max(len(run["paths"]), 1)))
     for color, item in zip(colors, run["paths"]):
         points = item["points"]
         ax.plot([p[0] for p in points], [p[1] for p in points], "-", color=color, linewidth=0.9, alpha=0.8)
@@ -125,9 +130,9 @@ def tolerance_figure(names, title_file):
     order = np.argsort(values)
     labels = ["%.2f" % values[i] for i in order]
     fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.4), dpi=160)
-    data = [("Час місії, с", [times[i] for i in order], "#2e86c1"),
-            ("Пройдена відстань, м", [lengths[i] for i in order], "#28b463"),
-            ("Середня похибка в точках, м", [errors[i] for i in order], "#e67e22")]
+    data = [("Час місії, с", [times[i] for i in order], "#f8a5c8"),
+            ("Пройдена відстань, м", [lengths[i] for i in order], "#ec5f9c"),
+            ("Середня похибка в точках, м", [errors[i] for i in order], "#ad1457")]
     for ax, (label, series, color) in zip(axes, data):
         ax.bar(labels, series, color=color, width=0.55)
         for index, value in enumerate(series):
@@ -148,7 +153,7 @@ def errors_figure(names, labels, title_file):
     for offset, (name, label) in enumerate(zip(names, labels)):
         errors = load_run(name)["metrics"]["waypoint_errors_m"]
         positions = np.arange(1, len(errors) + 1) + (offset - (len(names) - 1) / 2) * width
-        ax.bar(positions, errors, width=width, label=label)
+        ax.bar(positions, errors, width=width, label=label, color=BAR_PINKS[offset % 3])
     ax.set_xlabel("номер контрольної точки")
     ax.set_ylabel("похибка e, м")
     ax.set_xticks(range(1, 6))

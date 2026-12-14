@@ -19,8 +19,8 @@ from docbuilder import Builder
 TEMPLATE = os.path.join(DOCS, "assets", "template.docx")
 FIGURES = os.path.join(DOCS, "figures")
 OUT_DIR = os.path.join(DOCS, "output")
-OUT_DOCX = os.path.join(OUT_DIR, "zapyska_kursovyi_vyshnevskiy_ir33.docx")
-OUT_PDF = os.path.join(OUT_DIR, "zapyska_kursovyi_vyshnevskiy_ir33.pdf")
+OUT_DOCX = os.path.join(OUT_DIR, "kursova_paz_vishnevskiy_ir33.docx")
+OUT_PDF = os.path.join(OUT_DIR, "kursova_paz_vishnevskiy_ir33.pdf")
 REPO_URL = "https://github.com/atexx-v/paz-kursova"
 TOPIC = "Розроблення та дослідження системи автономного керування безпілотним літальним апаратом у симуляційному середовищі"
 DISCIPLINE = "Програмно-апаратне забезпечення систем рухомих об’єктів"
@@ -51,7 +51,7 @@ def annotation(b, pages, counts):
            "реалізовано мовою Python на основі ROS 2 Humble, Gazebo Sim Harmonic і ArduPilot SITL.")
     b.text("Результати: реалізовано модульне ядро планування з автоматизованими тестами, вузли ROS 2 для місії, "
            "планування, виконання маршруту й безпеки, скрипти розгортання та запуску; виконано серію експериментів "
-           "із різними значеннями допустимої помилки досягнення точки. Репозиторій: %s." % REPO_URL)
+           "із різними значеннями допустимої помилки досягнення точки; записано два відео польотів. Репозиторій: %s." % REPO_URL)
     b.text("Ключові слова: БПЛА, ROS 2, Gazebo, ArduPilot SITL, SLAM, LiDAR, A*, планування шляху, "
            "перебудова маршруту.")
 
@@ -59,7 +59,7 @@ def annotation(b, pages, counts):
 def appendices(b, ctx):
     b.heading1("Додатки")
     b.heading2("А", "Структура репозиторію та інструкція запуску")
-    b.text("Репозиторій: %s." % REPO_URL)
+    b.text("Репозиторій: %s. Відео польотів (V1 – без перешкод, V2 – зі статичною й динамічною перешкодою) лежать у папці docs/video репозиторію." % REPO_URL)
     b.code([
         "kursova/",
         "  README.md",

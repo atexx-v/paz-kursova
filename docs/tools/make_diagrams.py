@@ -9,26 +9,26 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "figures")
 
-BLUE = "#dbe9f6"
-GREEN = "#e1f2de"
-ORANGE = "#fbe6cf"
-GRAY = "#eeeeee"
+BLUE = "#fde0ec"
+GREEN = "#f8bbd9"
+ORANGE = "#f48fb1"
+GRAY = "#f3e5ea"
 
 
 def box(ax, x, y, w, h, text, color, size=10):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
-                                facecolor=color, edgecolor="#333333", linewidth=1.2))
+                                facecolor=color, edgecolor="#5b1f3a", linewidth=1.2))
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size)
 
 
 def arrow(ax, start, end, label="", rad=0.0, label_offset=(0, 0.12), size=8, both=False):
     style = "<|-|>" if both else "-|>"
     ax.add_patch(FancyArrowPatch(start, end, arrowstyle=style, mutation_scale=14, linewidth=1.2,
-                                 color="#333333", connectionstyle="arc3,rad=%s" % rad))
+                                 color="#5b1f3a", connectionstyle="arc3,rad=%s" % rad))
     if label:
         mx = (start[0] + end[0]) / 2 + label_offset[0]
         my = (start[1] + end[1]) / 2 + label_offset[1]
-        ax.text(mx, my, label, ha="center", va="center", fontsize=size, color="#1a1a1a",
+        ax.text(mx, my, label, ha="center", va="center", fontsize=size, color="#3b1226",
                 bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
 
 
@@ -60,7 +60,7 @@ def architecture():
     box(ax, 8.2, 2.2, 2.6, 1.0, "logger\nтраєкторія, метрики", GRAY)
     box(ax, 8.2, 0.5, 2.6, 1.0, "obstacle_spawner\nперешкоди в Gazebo", GRAY)
     ax.add_patch(FancyBboxPatch((7.35, 0.5), 0.3, 6.3, boxstyle="round,pad=0.02,rounding_size=0.05",
-                                facecolor="#f7f2c9", edgecolor="#333333", linewidth=1.2))
+                                facecolor="#fff0f6", edgecolor="#5b1f3a", linewidth=1.2))
     ax.text(7.5, 3.65, "ROS 2 теми /paz/*: goal, path, event, control, state", rotation=90,
             ha="center", va="center", fontsize=8.5)
     arrow(ax, (1.5, 5.6), (1.5, 4.8), "gz-sim", both=True)

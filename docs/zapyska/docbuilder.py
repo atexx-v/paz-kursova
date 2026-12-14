@@ -43,10 +43,10 @@ class Builder:
 
     def _configure_page(self) -> None:
         section = self.doc.sections[0]
-        section.left_margin = Mm(30)
-        section.right_margin = Mm(10)
-        section.top_margin = Mm(20)
-        section.bottom_margin = Mm(20)
+        section.left_margin = Mm(25)
+        section.right_margin = Mm(15)
+        section.top_margin = Mm(15)
+        section.bottom_margin = Mm(15)
         self._add_page_number(section)
 
     def _add_page_number(self, section) -> None:
