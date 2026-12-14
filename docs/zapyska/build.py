@@ -94,8 +94,8 @@ def appendices(b, ctx):
     with open(os.path.join(ROOT, "src", "paz_nav", "paz_nav", "core", "planner.py"), encoding="utf-8") as stream:
         source = stream.read().split("\n")
     start = next(i for i, line in enumerate(source) if "def plan(" in line)
-    end = next(i for i, line in enumerate(source) if "def _rebuild" in line)
-    b.code(source[start:end], 9.0)
+    end = next(i for i, line in enumerate(source) if "def _rebuild" in line) - 1
+    b.code([line for line in source[start:end] if line.strip() != "@staticmethod"], 9.0)
 
 
 def assemble(page_map, pages, ctx):

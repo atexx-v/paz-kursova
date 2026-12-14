@@ -6,7 +6,7 @@ def mean(values):
     return sum(values) / len(values)
 
 
-def build(runs, tables, total, percent):
+def build(runs, tables, total, percent, video_table):
     t5 = ["T5_tol_0.10", "T5_tol_0.20", "T5_tol_0.40"]
     m2, m3, m4 = runs["T2"]["metrics"], runs["T3"]["metrics"], runs["T4"]["metrics"]
     m10, m20, m40 = (runs[n]["metrics"] for n in t5)
@@ -47,6 +47,18 @@ def build(runs, tables, total, percent):
                                  "продовжує політ (рисунок {next_fig})."
                                  % (comma("%.2f" % m4["obstacles"][0][0]), comma("%.2f" % m4["obstacles"][0][1]))},
         {"type": "figure", "file": "route_T4.png", "caption": "Траєкторія дрона з динамічною перешкодою (сценарій Т4)", "width": 11.5},
+        {"type": "text", "text": "Для відеозапису виконано два окремі польоти з тими самими параметрами. У польоті V1 лабіринт "
+                                 "порожній, у польоті V2 до польоту створено статичну перешкоду в точці (0,75; 2,10), а "
+                                 "після початку руху на шляху попереду дрона, на випадковій відстані, з’явилась друга "
+                                 "перешкода – у точці (%s; %s). Обидві перешкоди лежать на траєкторії дрона й не збігаються зі "
+                                 "стінами, дроном чи цільовими точками. Показники польотів наведено в таблиці {next_table}, "
+                                 "кадри з відео – на рисунках {next_fig} і наступних."
+                                 % (comma("%.2f" % runs["V2"]["metrics"]["obstacles"][1][0]),
+                                    comma("%.2f" % runs["V2"]["metrics"]["obstacles"][1][1]))},
+        dict(video_table, type="table"),
+        {"type": "figure", "file": "flight_V1.png", "caption": "Кадр відео V1: політ у лабіринті без перешкод", "width": 9.0},
+        {"type": "figure", "file": "flight_V2.png", "caption": "Кадр відео V2: статична та динамічна перешкоди (червоні блоки)", "width": 9.0},
+        {"type": "figure", "file": "route_V2.png", "caption": "Карта SLAM і траєкторія дрона у польоті V2", "width": 11.5},
         {"type": "text", "text": "Сценарій Т5 досліджує допустиму помилку досягнення точки. Виконано три польоти зі значеннями "
                                  "0,10, 0,20 (базове) та 0,40 м за незмінних інших параметрів. Показники наведено в таблиці "
                                  "{next_table}."},

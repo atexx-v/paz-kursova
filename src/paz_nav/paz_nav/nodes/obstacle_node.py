@@ -47,6 +47,7 @@ class ObstacleNode(Node):
         self.position = None
         self.path: List[tuple] = []
         self.spawned = 0
+        self.placed: List[tuple] = []
         self.dynamic_done = False
         self.follow_since: Optional[float] = None
         self.reached = 0
@@ -70,8 +71,11 @@ class ObstacleNode(Node):
         self.path = [(pose.pose.position.x, pose.pose.position.y) for pose in message.poses]
 
     def on_state(self, message: String) -> None:
-        if message.data == "FOLLOW" and self.follow_since is None and self.reached >= self.trigger_waypoint:
-            self.follow_since = time.monotonic()
+        if message.data == "FOLLOW":
+            if self.follow_since is None and self.reached >= self.trigger_waypoint:
+                self.follow_since = time.monotonic()
+        else:
+            self.follow_since = None
 
     def on_event(self, message: String) -> None:
         if common.parse_event(message).get("type") == "waypoint_reached":
@@ -92,6 +96,7 @@ class ObstacleNode(Node):
         ok = "true" in result.stdout.lower()
         self.get_logger().info("Перешкода %s у (%.2f; %.2f): %s" % (name, x, y, "створено" if ok else result.stdout.strip()))
         if ok:
+            self.placed.append((x, y))
             self.event_publisher.publish(common.event_message("obstacle_spawned", x=x, y=y, name=name))
         return ok
 
@@ -121,8 +126,13 @@ class ObstacleNode(Node):
         if time.monotonic() - self.follow_since < self.delay:
             return
         point = self.point_ahead()
-        if point is None:
+        if point is None or self.position is None:
             return
+        if math.hypot(point[0] - self.position[0], point[1] - self.position[1]) < 0.8 * self.ahead:
+            return
+        for placed in self.placed:
+            if math.hypot(point[0] - placed[0], point[1] - placed[1]) < 1.0:
+                return
         self.dynamic_done = True
         self.spawn(point[0], point[1])
 

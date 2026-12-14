@@ -165,6 +165,7 @@ def main():
     route_figure(selection["T2"], "route_T2.png")
     route_figure(selection["T3"], "route_T3.png")
     route_figure(selection["T4"], "route_T4.png")
+    route_figure("V2", "route_V2.png")
     final_paths_figure(selection["T2"], "plans_T2.png")
     tolerance_figure(selection["T5"], "tolerance.png")
     errors_figure(selection["T5"], ["допуск %s м" % name.split("_")[-1] for name in selection["T5"]], "errors.png")

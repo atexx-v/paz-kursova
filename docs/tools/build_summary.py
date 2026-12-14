@@ -63,7 +63,7 @@ def main():
     for path, data in sorted(coverage["files"].items()):
         module_lines.append("%s – %s %%" % (os.path.basename(path), comma("%.0f" % data["summary"]["percent_covered"])))
 
-    runs = {name: load_run(name) for name in ("T2", "T3", "T4", "T5_tol_0.10", "T5_tol_0.20", "T5_tol_0.40")}
+    runs = {name: load_run(name) for name in ("T2", "T3", "T4", "T5_tol_0.10", "T5_tol_0.20", "T5_tol_0.40", "V1", "V2")}
 
     def metric_rows(names, labels):
         header = ["Показник"] + labels
@@ -117,7 +117,15 @@ def main():
                       "rows": point_rows, "widths": [1.5, 3.8, 4.4, 6.8], "size": 10.5})
 
     base = runs["T2"]["metrics"]
-    blocks, analysis, conclusions = narrative.build(runs, tables, total, percent)
+    video_rows = [["Показник", "V1", "V2"]]
+    for label, key, digits in (("Довжина запланованого шляху, м", "planned_length_m", 1), ("Фактично пройдена відстань, м", "travelled_m", 1),
+                               ("Перебудов шляху", "replans", 0), ("Час місії, с", "mission_time_s", 0),
+                               ("Мінімальна відстань за LiDAR, м", "min_lidar_m", 2),
+                               ("Найбільша похибка в точках, м", "max_waypoint_error_m", 3)):
+        video_rows.append([label] + [comma(fmt(runs[n]["metrics"][key], digits)) for n in ("V1", "V2")])
+    video_rows.append(["Результат"] + ["успіх" if runs[n]["metrics"]["success"] else "невдача" for n in ("V1", "V2")])
+    video_table = {"caption": "Показники польотів, записаних на відео", "rows": video_rows, "widths": [8.5, 3.0, 3.0], "size": 10.5}
+    blocks, analysis, conclusions = narrative.build(runs, tables, total, percent, video_table)
     summary = {
         "env_rows": [
             ["Параметр", "Значення"],
