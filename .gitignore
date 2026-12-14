@@ -1,0 +1,13 @@
+build/
+install/
+log/
+runs/
+logs/
+run/
+__pycache__/
+.pytest_cache/
+.coverage
+*.pyc
+docs/output/
+docs/assets/template.docx
+README.md
