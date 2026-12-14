@@ -40,8 +40,10 @@ class RunMetrics:
         if first:
             self.orthogonal_moves += orthogonal
             self.diagonal_moves += diagonal
-        self.planned_length_m += length_m
-        self.turns += turns
+            self.planned_length_m += length_m
+            self.turns += turns
+        else:
+            self.replans += 1
 
     def update_min_lidar(self, value: Optional[float]) -> None:
         if value is None:
