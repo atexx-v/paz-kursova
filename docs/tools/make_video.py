@@ -140,7 +140,7 @@ def main():
     parser.add_argument("--v2-trim-start", type=float, default=10.0)
     parser.add_argument("--v1-trim-start", type=float, default=14.0)
     parser.add_argument("--trim-end", type=float, default=5.0)
-    parser.add_argument("--out", default=os.path.join(OUTPUT, "kursova_video.mp4"))
+    parser.add_argument("--out", default=os.path.join(OUTPUT, "kursova_video_vyshnevskiy_ir33.mp4"))
     arguments = parser.parse_args()
 
     os.makedirs(WORK, exist_ok=True)
