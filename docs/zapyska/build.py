@@ -100,7 +100,7 @@ def appendices(b, ctx):
 
 def assemble(page_map, pages, ctx):
     b = Builder(TEMPLATE)
-    b.title_page(DISCIPLINE, TOPIC, "ІР-33", "Артем Вишневський", "викладач", "Антон Шихмат", "2026")
+    b.title_page(DISCIPLINE, TOPIC, "ІР-33", "Артем Вишневський", "доктор філософії, асистент", "Антон Шихмат", "2026")
     task_page(b)
     annotation(b, pages, ctx["counts"])
     b.counts = {"figures": 0, "tables": 0, "sources": 0}
@@ -112,7 +112,8 @@ def assemble(page_map, pages, ctx):
     b.heading1("Список використаних джерел")
     b.sources(content_front.SOURCES)
     appendices(b, ctx)
-    entries = [(level, title, page_map.get(title, 0)) for level, title in b.headings]
+    entries = [(level, title, page_map.get(title, 0)) for level, title in b.headings
+               if not re.match(r"^[А-Г]\. ", title)]
     return b, entries
 
 
@@ -122,6 +123,7 @@ def build_once(page_map, pages, ctx, with_toc=True):
         insert_toc(b, entries)
     os.makedirs(OUT_DIR, exist_ok=True)
     b.save(OUT_DOCX)
+    normalize_fonts(OUT_DOCX)
     return b, entries
 
 
@@ -143,6 +145,29 @@ def insert_toc(b, entries):
         anchor.addprevious(element)
 
 
+def normalize_fonts(path):
+    import shutil
+    import zipfile
+    fonts = ('<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" '
+             'w:cs="Times New Roman"/>')
+    temp = path + ".tmp"
+    with zipfile.ZipFile(path) as source, zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED) as target:
+        for item in source.infolist():
+            data = source.read(item.filename)
+            if item.filename.startswith("word/") and item.filename.endswith(".xml"):
+                text = data.decode("utf-8")
+                text = re.sub(r"<w:rFonts\b[^>]*/>", fonts, text)
+                if item.filename == "word/theme/theme1.xml":
+                    text = re.sub(r'(<a:latin typeface=")[^"]*(")', r"\1Times New Roman\2", text)
+                data = text.encode("utf-8")
+            elif item.filename == "word/theme/theme1.xml":
+                text = data.decode("utf-8")
+                text = re.sub(r'(<a:latin typeface=")[^"]*(")', r"\1Times New Roman\2", text)
+                data = text.encode("utf-8")
+            target.writestr(item, data)
+    shutil.move(temp, path)
+
+
 def render_pdf():
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", OUT_DIR, OUT_DOCX],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -151,8 +176,7 @@ def render_pdf():
 def locate_pages(titles):
     document = fitz.open(OUT_PDF)
     normalized = [re.sub(r"\s+", " ", document[i].get_text()).upper() for i in range(document.page_count)]
-    last_key = re.sub(r"\s+", " ", titles[-1]).upper()[:40]
-    toc_end = next(i for i, text in enumerate(normalized) if last_key in text)
+    toc_end = next(i for i, text in enumerate(normalized) if "МЕТА КУРСОВОГО ПРОЄКТУ" in text) - 1
     pages = {}
     for title in titles:
         key = re.sub(r"\s+", " ", title).upper()[:40]

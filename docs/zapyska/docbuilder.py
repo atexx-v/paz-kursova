@@ -43,10 +43,10 @@ class Builder:
 
     def _configure_page(self) -> None:
         section = self.doc.sections[0]
-        section.left_margin = Mm(25)
-        section.right_margin = Mm(15)
-        section.top_margin = Mm(15)
-        section.bottom_margin = Mm(15)
+        section.left_margin = Mm(30)
+        section.right_margin = Mm(10)
+        section.top_margin = Mm(20)
+        section.bottom_margin = Mm(20)
         self._add_page_number(section)
 
     def _add_page_number(self, section) -> None:
@@ -87,8 +87,14 @@ class Builder:
         for run in runs[2:]:
             run.text = ""
         set_runs_text(paragraphs[18], supervisor)
+        from docx.shared import Emu
+        for index in (15, 16, 17, 18):
+            paragraph = paragraphs[index]
+            paragraph.paragraph_format.left_indent = Emu(3960495)
+            paragraph.paragraph_format.first_line_indent = Emu(0)
+            paragraph.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
         set_runs_text(paragraphs[24], "Львів %s" % year)
-        for index in (20, 21, 22):
+        for index in (12, 13, 19, 20, 21, 22):
             element = paragraphs[index]._p
             element.getparent().remove(element)
 
@@ -133,7 +139,7 @@ class Builder:
             paragraph.paragraph_format.line_spacing = 1.0
             paragraph.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
             run = paragraph.add_run(line if line else " ")
-            run.font.name = "Courier New"
+            run.font.name = FONT
             run.font.size = Pt(size)
 
     def formula(self, expression: str, number: str) -> None:
@@ -223,24 +229,28 @@ class Builder:
 
     def toc(self, entries: List[Tuple[int, str, int]]) -> None:
         heading = copy.deepcopy(self.toc_heading)
-        self.doc.element.body.insert(len(self.doc.element.body) - 1, heading)
-        table = self.doc.add_table(rows=0, cols=2)
+        body = self.doc.element.body
+        body.insert(len(body) - 1, heading)
+        table = copy.deepcopy(self.toc_table)
+        rows = table.findall(W + "tr")
+        level_one, level_two = copy.deepcopy(rows[0]), copy.deepcopy(rows[2])
+        for row in rows:
+            table.remove(row)
         for level, title, page in entries:
-            cells = table.add_row().cells
-            cells[0].width = Cm(15.4)
-            cells[1].width = Cm(1.6)
-            for cell, value, align in ((cells[0], title.upper() if level == 1 else title, WD_ALIGN_PARAGRAPH.LEFT),
-                                       (cells[1], str(page), WD_ALIGN_PARAGRAPH.RIGHT)):
-                paragraph = cell.paragraphs[0]
-                paragraph.style = self.doc.styles["Normal"]
-                paragraph.paragraph_format.first_line_indent = Cm(0 if level == 1 else 0.8)
-                paragraph.paragraph_format.line_spacing = 1.15
-                paragraph.paragraph_format.space_after = Pt(2)
-                paragraph.paragraph_format.alignment = align
-                run = paragraph.add_run(value)
-                run.font.name = FONT
-                run.font.size = Pt(14)
-                run.bold = False
+            row = copy.deepcopy(level_one if level == 1 else level_two)
+            for cell, value in zip(row.findall(W + "tc"), (title.upper() if level == 1 else title, str(page))):
+                paragraph = cell.find(W + "p")
+                runs = paragraph.findall(W + "r")
+                for extra in list(paragraph):
+                    if extra.tag not in (W + "pPr", W + "r"):
+                        paragraph.remove(extra)
+                for extra in runs[1:]:
+                    paragraph.remove(extra)
+                runs[0].find(W + "t").text = value
+                for text in runs[0].findall(W + "t")[1:]:
+                    runs[0].remove(text)
+            table.append(row)
+        body.insert(len(body) - 1, table)
 
     def save(self, path: str) -> None:
         self.doc.save(path)
