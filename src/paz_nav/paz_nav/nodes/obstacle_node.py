@@ -109,9 +109,11 @@ class ObstacleNode(Node):
     def point_ahead(self):
         if self.position is None or len(self.path) < 2:
             return None
+        nearest = min(range(len(self.path)),
+                      key=lambda i: math.hypot(self.path[i][0] - self.position[0], self.path[i][1] - self.position[1]))
         remaining = self.ahead
         px, py = self.position
-        for target in self.path:
+        for target in self.path[nearest + 1:]:
             distance = math.hypot(target[0] - px, target[1] - py)
             if distance >= remaining and distance > 1e-6:
                 t = remaining / distance

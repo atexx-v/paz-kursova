@@ -1,0 +1,170 @@
+[
+ {
+  "index": 1,
+  "section": "A",
+  "weight": 14,
+  "image": "slides/s01.png"
+ },
+ {
+  "index": 2,
+  "section": "A",
+  "weight": 10,
+  "image": "slides/s02.png"
+ },
+ {
+  "index": 3,
+  "section": "A",
+  "weight": 5,
+  "image": "slides/s03.png"
+ },
+ {
+  "index": 4,
+  "section": "A",
+  "weight": 6,
+  "image": "slides/s04.png"
+ },
+ {
+  "index": 5,
+  "section": "A",
+  "weight": 5,
+  "image": "slides/s05.png"
+ },
+ {
+  "index": 6,
+  "section": "A",
+  "weight": 5,
+  "image": "slides/s06.png"
+ },
+ {
+  "index": 7,
+  "section": "A",
+  "weight": 9,
+  "image": "slides/s07.png"
+ },
+ {
+  "index": 8,
+  "section": "A",
+  "weight": 9,
+  "image": "slides/s08.png"
+ },
+ {
+  "index": 9,
+  "section": "B",
+  "weight": 14,
+  "image": "slides/s09.png"
+ },
+ {
+  "index": 10,
+  "section": "B",
+  "weight": 9,
+  "image": "slides/s10.png"
+ },
+ {
+  "index": 11,
+  "section": "C",
+  "weight": 9,
+  "image": "slides/s11.png"
+ },
+ {
+  "index": 12,
+  "section": "C",
+  "weight": 7,
+  "image": "slides/s12.png"
+ },
+ {
+  "index": 13,
+  "section": "C",
+  "weight": 8,
+  "image": "slides/s13.png"
+ },
+ {
+  "index": 14,
+  "section": "C",
+  "weight": 8,
+  "image": "slides/s14.png"
+ },
+ {
+  "index": 15,
+  "section": "C",
+  "weight": 10,
+  "image": "slides/s15.png"
+ },
+ {
+  "index": 16,
+  "section": "D",
+  "weight": 12,
+  "image": "slides/s16.png"
+ },
+ {
+  "index": 17,
+  "section": "D",
+  "weight": 9,
+  "image": "slides/s17.png"
+ },
+ {
+  "index": 18,
+  "section": "E",
+  "weight": 12,
+  "image": "slides/s18.png"
+ },
+ {
+  "index": 19,
+  "section": "E",
+  "weight": 10,
+  "image": "slides/s19.png"
+ },
+ {
+  "index": 20,
+  "section": "F",
+  "weight": 8,
+  "image": "slides/s20.png"
+ },
+ {
+  "index": 21,
+  "section": "F",
+  "weight": 10,
+  "image": "slides/s21.png"
+ },
+ {
+  "index": 22,
+  "section": "F",
+  "weight": 6,
+  "image": "slides/s22.png"
+ },
+ {
+  "index": 23,
+  "section": "F",
+  "weight": 6,
+  "image": "slides/s23.png"
+ },
+ {
+  "index": 24,
+  "section": "F",
+  "weight": 9,
+  "image": "slides/s24.png"
+ },
+ {
+  "index": 25,
+  "section": "F",
+  "weight": 9,
+  "image": "slides/s25.png"
+ },
+ {
+  "index": 26,
+  "section": "F",
+  "weight": 10,
+  "image": "slides/s26.png"
+ },
+ {
+  "index": 27,
+  "section": "G",
+  "weight": 10,
+  "image": "slides/s27.png"
+ },
+ {
+  "index": 28,
+  "section": "G",
+  "weight": 9,
+  "image": "slides/s28.png"
+ }
+]

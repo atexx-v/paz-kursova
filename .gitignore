@@ -10,3 +10,9 @@ __pycache__/
 *.pyc
 docs/output/
 docs/assets/template.docx
+docs/presentation/pages/
+docs/presentation/slides/
+docs/presentation/fonts/
+docs/presentation/audio/
+.DS_Store
+docs/presentation/music.wav

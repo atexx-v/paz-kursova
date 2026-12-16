@@ -18,27 +18,27 @@ SOURCES = [
     ]),
     ("Електронні ресурси:", [
         "ArduPilot Dev Team. ROS 2. ArduPilot Dev Team: вебсайт. URL: https://ardupilot.org/dev/docs/ros2.html "
-        "(дата звернення: 14.12.2026).",
+        "(дата звернення: 16.12.2026).",
         "ArduPilot Dev Team. ROS 2 with SITL in Gazebo. ArduPilot Dev Team: вебсайт. "
-        "URL: https://ardupilot.org/dev/docs/ros2-gazebo.html (дата звернення: 14.12.2026).",
+        "URL: https://ardupilot.org/dev/docs/ros2-gazebo.html (дата звернення: 16.12.2026).",
         "ArduPilot Dev Team. SITL Simulator (Software in the Loop). ArduPilot Dev Team: вебсайт. "
-        "URL: https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html (дата звернення: 14.12.2026).",
+        "URL: https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html (дата звернення: 16.12.2026).",
         "Open Robotics. ROS 2 Humble Hawksbill Documentation. docs.ros.org: вебсайт. "
-        "URL: https://docs.ros.org/en/humble/ (дата звернення: 14.12.2026).",
+        "URL: https://docs.ros.org/en/humble/ (дата звернення: 16.12.2026).",
         "Open Robotics. Gazebo Harmonic Documentation. gazebosim.org: вебсайт. "
-        "URL: https://gazebosim.org/docs/harmonic/ (дата звернення: 14.12.2026).",
+        "URL: https://gazebosim.org/docs/harmonic/ (дата звернення: 16.12.2026).",
         "Open Robotics. nav_msgs/msg/OccupancyGrid. docs.ros.org: вебсайт. "
-        "URL: https://docs.ros.org/en/humble/p/nav_msgs/msg/OccupancyGrid.html (дата звернення: 14.12.2026).",
+        "URL: https://docs.ros.org/en/humble/p/nav_msgs/msg/OccupancyGrid.html (дата звернення: 16.12.2026).",
         "REP 105: Coordinate Frames for Mobile Platforms. ros.org: вебсайт. "
-        "URL: https://www.ros.org/reps/rep-0105.html (дата звернення: 14.12.2026).",
+        "URL: https://www.ros.org/reps/rep-0105.html (дата звернення: 16.12.2026).",
         "Patel A. Introduction to the A* Algorithm. Red Blob Games: вебсайт. "
-        "URL: https://www.redblobgames.com/pathfinding/a-star/introduction.html (дата звернення: 14.12.2026).",
+        "URL: https://www.redblobgames.com/pathfinding/a-star/introduction.html (дата звернення: 16.12.2026).",
         "Patel A. Heuristics. Amit’s Thoughts on Pathfinding: вебсайт. "
-        "URL: https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html (дата звернення: 14.12.2026).",
+        "URL: https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html (дата звернення: 16.12.2026).",
         "Macenski S. slam_toolbox: репозиторій. GitHub: вебсайт. "
-        "URL: https://github.com/SteveMacenski/slam_toolbox (дата звернення: 14.12.2026).",
+        "URL: https://github.com/SteveMacenski/slam_toolbox (дата звернення: 16.12.2026).",
         "ArduPilot. ardupilot_gz: репозиторій. GitHub: вебсайт. "
-        "URL: https://github.com/ArduPilot/ardupilot_gz (дата звернення: 14.12.2026).",
+        "URL: https://github.com/ArduPilot/ardupilot_gz (дата звернення: 16.12.2026).",
     ]),
 ]
 

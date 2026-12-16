@@ -39,8 +39,8 @@ case "${1:-all}" in
             run_case "T5_tol_${tolerance}" tolerance:="$tolerance" parameter_name:=tolerance
         done
         ;;
-    v1) run_video V1_plain ;;
-    v2) run_video V2_obstacles obstacle_mode:=both obstacle_x:=$STATIC_X obstacle_y:=$STATIC_Y \
+    v1) "$DIR/demo_flight.sh" V1_plain ;;
+    v2) "$DIR/demo_flight.sh" V2_obstacles obstacle_mode:=both obstacle_x:=$STATIC_X obstacle_y:=$STATIC_Y \
             obstacle_seed:=${2:-7} start_delay:=4.0 ;;
     all)
         "$0" t1

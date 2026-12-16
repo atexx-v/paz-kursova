@@ -19,8 +19,8 @@ from docbuilder import Builder
 TEMPLATE = os.path.join(DOCS, "assets", "template.docx")
 FIGURES = os.path.join(DOCS, "figures")
 OUT_DIR = os.path.join(DOCS, "output")
-OUT_DOCX = os.path.join(OUT_DIR, "kursova_paz_vishnevskiy_ir33.docx")
-OUT_PDF = os.path.join(OUT_DIR, "kursova_paz_vishnevskiy_ir33.pdf")
+OUT_DOCX = os.path.join(OUT_DIR, "zapyska_kursovyi_vyshnevskiy_ir33.docx")
+OUT_PDF = os.path.join(OUT_DIR, "zapyska_kursovyi_vyshnevskiy_ir33.pdf")
 REPO_URL = "https://github.com/atexx-v/paz-kursova"
 TOPIC = "Розроблення та дослідження системи автономного керування безпілотним літальним апаратом у симуляційному середовищі"
 DISCIPLINE = "Програмно-апаратне забезпечення систем рухомих об’єктів"
