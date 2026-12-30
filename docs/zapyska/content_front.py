@@ -1,7 +1,7 @@
 SOURCES = [
     ("", [
-        "LaValle S. M. Planning Algorithms. Cambridge: Cambridge University Press, 2006. 842 p. "
-        "ISBN 978-0-521-86205-9. URL: https://lavalle.pl/planning/ (дата звернення: 30.12.2026).",
+        "LaValle S. M. Planning Algorithms / S. M. LaValle. – Cambridge : Cambridge University Press, 2006. – "
+        "842 p. – ISBN 978-0-521-86205-9. – URL: https://lavalle.pl/planning/ (дата звернення: 30.12.2026).",
         "Likhachev M., Gordon G., Thrun S. ARA*: Anytime A* with Provable Bounds on Sub-Optimality. "
         "Advances in Neural Information Processing Systems 16 (NIPS 2003). 2003. P. 767–774. "
         "URL: https://papers.nips.cc/paper_files/paper/2003/file/ee8fe9093fbbb687bef15a38facc44d2-Paper.pdf "
@@ -127,6 +127,7 @@ def chapter1(b):
            "повторює прохід, доки шлях змінюється). Довжина шляху при цьому не зростає.")
 
     b.heading2("1.4", "Індивідуальний варіант завдання")
+    b.text("Параметри індивідуального варіанта наведено в таблиці %s." % b.table_label())
     rows = [
         ["Параметр", "Значення"],
         ["Номер варіанта", "5"],

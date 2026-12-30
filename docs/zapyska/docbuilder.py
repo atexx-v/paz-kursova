@@ -254,4 +254,9 @@ class Builder:
         body.insert(len(body) - 1, table)
 
     def save(self, path: str) -> None:
+        import datetime
+        props = self.doc.core_properties
+        props.author = "Артем Вишневський"
+        props.last_modified_by = "Артем Вишневський"
+        props.created = props.modified = datetime.datetime.now()
         self.doc.save(path)
