@@ -217,10 +217,11 @@ class Builder:
     def sources(self, entries: List[Tuple[str, List[str]]]) -> None:
         number = 0
         for group, items in entries:
-            title = self._paragraph("", "Normal")
-            title.paragraph_format.first_line_indent = Cm(0)
-            run = title.add_run(group)
-            run.bold = True
+            if group:
+                title = self._paragraph("", "Normal")
+                title.paragraph_format.first_line_indent = Cm(0)
+                run = title.add_run(group)
+                run.bold = True
             for item in items:
                 number += 1
                 self.counts["sources"] += 1
